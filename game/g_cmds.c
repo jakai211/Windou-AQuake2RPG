@@ -899,6 +899,19 @@ void Cmd_PlayerList_f(edict_t *ent)
 	gi.cprintf(ent, PRINT_HIGH, "%s", text);
 }
 
+void Cmd_FantasyHelp_f(edict_t* ent)
+{
+	gi.centerprintf(ent,
+		"FANTASY ADVENTURE - HELP\n\n"
+		"UTILITY SPELLS\n"
+		"cast heal - Restore health\n"
+		"cast light - Illuminate darkness\n"
+		"cast leap - Jump higher\n"
+		"cast haste - Move faster\n"
+		"cast telekinesis - Activate switches\n\n"
+		"Spells consume regenerating mana.\n");
+}
+
 
 /*
 =================
@@ -939,6 +952,11 @@ void ClientCommand (edict_t *ent)
 		Cmd_Help_f (ent);
 		return;
 	}
+	if (Q_stricmp(cmd, "fantasyhelp") == 0)
+	{
+		Cmd_FantasyHelp_f(ent);
+		return;
+	}
 
 	if (level.intermissiontime)
 		return;
@@ -947,6 +965,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_Use_f (ent);
 	else if (Q_stricmp (cmd, "drop") == 0)
 		Cmd_Drop_f (ent);
+	else if (Q_stricmp(cmd, "cast") == 0)
+		Cmd_Cast_f(ent);
 	else if (Q_stricmp (cmd, "give") == 0)
 		Cmd_Give_f (ent);
 	else if (Q_stricmp (cmd, "god") == 0)

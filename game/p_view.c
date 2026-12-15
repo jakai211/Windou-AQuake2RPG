@@ -753,6 +753,12 @@ void G_SetClientEffects (edict_t *ent)
 	if (ent->health <= 0 || level.intermissiontime)
 		return;
 
+	// Fantasy light spell
+	if (ent->client->lightduration > level.time)
+	{
+		ent->s.effects |= EF_HYPERBLASTER;
+	}
+
 	if (ent->powerarmor_time > level.time)
 	{
 		pa_type = PowerArmorType (ent);

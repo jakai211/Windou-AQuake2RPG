@@ -1,4 +1,3 @@
-c:\users\jakai\git\quake2-jakai\game\release\m_berserk.obj
 c:\users\jakai\git\quake2-jakai\game\release\m_actor.obj
 c:\users\jakai\git\quake2-jakai\game\release\g_weapon.obj
 c:\users\jakai\git\quake2-jakai\game\release\g_utils.obj
@@ -18,7 +17,6 @@ c:\users\jakai\git\quake2-jakai\game\release\g_combat.obj
 c:\users\jakai\git\quake2-jakai\game\release\g_cmds.obj
 c:\users\jakai\git\quake2-jakai\game\release\g_chase.obj
 c:\users\jakai\git\quake2-jakai\game\release\g_ai.obj
-c:\users\jakai\git\quake2-jakai\game\release\m_soldier.obj
 c:\users\jakai\git\quake2-jakai\game\release\m_parasite.obj
 c:\users\jakai\git\quake2-jakai\game\release\m_mutant.obj
 c:\users\jakai\git\quake2-jakai\game\release\m_move.obj
@@ -38,21 +36,15 @@ c:\users\jakai\git\quake2-jakai\game\release\m_boss32.obj
 c:\users\jakai\git\quake2-jakai\game\release\m_boss31.obj
 c:\users\jakai\git\quake2-jakai\game\release\m_boss3.obj
 c:\users\jakai\git\quake2-jakai\game\release\m_boss2.obj
+c:\users\jakai\git\quake2-jakai\game\release\m_berserk.obj
 c:\users\jakai\git\quake2-jakai\game\release\q_shared.obj
 c:\users\jakai\git\quake2-jakai\game\release\p_weapon.obj
-c:\users\jakai\git\quake2-jakai\game\release\p_view.obj
 c:\users\jakai\git\quake2-jakai\game\release\p_trail.obj
 c:\users\jakai\git\quake2-jakai\game\release\p_hud.obj
 c:\users\jakai\git\quake2-jakai\game\release\p_client.obj
 c:\users\jakai\git\quake2-jakai\game\release\m_tank.obj
 c:\users\jakai\git\quake2-jakai\game\release\m_supertank.obj
-c:\users\jakai\git\quake2-jakai\release\gamex86.lib
-c:\users\jakai\git\quake2-jakai\release\gamex86.exp
-c:\users\jakai\git\quake2-jakai\game\release\gamex86.dll
+c:\users\jakai\git\quake2-jakai\game\release\m_soldier.obj
 c:\users\jakai\git\quake2-jakai\game\release\game.tlog\cl.command.1.tlog
 c:\users\jakai\git\quake2-jakai\game\release\game.tlog\cl.read.1.tlog
 c:\users\jakai\git\quake2-jakai\game\release\game.tlog\cl.write.1.tlog
-c:\users\jakai\git\quake2-jakai\game\release\game.tlog\game.write.1u.tlog
-c:\users\jakai\git\quake2-jakai\game\release\game.tlog\link.command.1.tlog
-c:\users\jakai\git\quake2-jakai\game\release\game.tlog\link.read.1.tlog
-c:\users\jakai\git\quake2-jakai\game\release\game.tlog\link.write.1.tlog

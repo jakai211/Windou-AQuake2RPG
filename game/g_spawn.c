@@ -941,7 +941,7 @@ void SP_worldspawn (edict_t *ent)
 //
 
 	// 0 normal
-	gi.configstring(CS_LIGHTS+0, "m");
+	gi.configstring(CS_LIGHTS+0, "d");
 	
 	// 1 FLICKER (first variety)
 	gi.configstring(CS_LIGHTS+1, "mmnmmommommnonmmonqnmmo");

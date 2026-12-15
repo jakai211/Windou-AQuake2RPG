@@ -1155,6 +1155,8 @@ void PutClientInServer (edict_t *ent)
 	if (client->pers.health <= 0)
 		InitClientPersistant(client);
 	client->resp = resp;
+	client->mana = 100;
+	client->max_mana = 100;
 
 	// copy some data from the client to the entity
 	FetchClientEntData (ent);
@@ -1347,6 +1349,11 @@ void ClientBegin (edict_t *ent)
 
 	// make sure all view stuff is valid
 	ClientEndServerFrame (ent);
+
+	gi.centerprintf(ent,
+		"Winbou \n\n"
+		"Explore, fight and master magic.\n"
+		"Type help in the console for instructions.\n");
 }
 
 /*
@@ -1761,6 +1768,15 @@ void ClientBeginServerFrame (edict_t *ent)
 		return;
 
 	client = ent->client;
+
+	// Regenerate 5 mana per second
+	if (ent->health > 0 && client->mana < client->max_mana)
+	{
+		client->mana += 5.0f * FRAMETIME;
+
+		if (client->mana > client->max_mana)
+			client->mana = client->max_mana;
+	}
 
 	if (deathmatch->value &&
 		client->pers.spectator != client->resp.spectator &&

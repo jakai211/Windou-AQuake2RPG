@@ -755,6 +755,9 @@ void InitClientResp (gclient_t *client);
 void InitBodyQue (void);
 void ClientBeginServerFrame (edict_t *ent);
 
+// Fantasy spell functions
+void Cmd_Cast_f(edict_t* ent);
+
 //
 // g_player.c
 //
@@ -902,6 +905,11 @@ struct gclient_s
 	qboolean	weapon_thunk;
 
 	gitem_t		*newweapon;
+
+	float		mana;
+	float		max_mana;
+	float		lightduration;
+	float		hasteduration;
 
 	// sum up damage over an entire frame, so
 	// shotgun blasts give a single big kick
