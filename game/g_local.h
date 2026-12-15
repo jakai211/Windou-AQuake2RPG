@@ -231,6 +231,17 @@ typedef struct
 #define WEAP_RAILGUN			10
 #define WEAP_BFG				11
 
+// Fantasy elemental affinities
+#define AFFINITY_NONE       0
+#define AFFINITY_FIRE       1
+#define AFFINITY_ICE        2
+#define AFFINITY_AIR        3
+#define AFFINITY_EARTH      4
+#define AFFINITY_LIGHTNING  5
+
+#define AFFINITY_DRAIN      2.0f
+#define MANA_REGEN          10.0f
+
 typedef struct gitem_s
 {
 	char		*classname;	// spawning name
@@ -757,6 +768,9 @@ void ClientBeginServerFrame (edict_t *ent);
 
 // Fantasy spell functions
 void Cmd_Cast_f(edict_t* ent);
+void Cmd_Affinity_f(edict_t* ent);
+void AffinityHit(edict_t* attacker, edict_t* target);
+void AffinityThink(edict_t* ent);
 
 //
 // g_player.c
@@ -910,6 +924,7 @@ struct gclient_s
 	float		max_mana;
 	float		lightduration;
 	float		hasteduration;
+	int			affinity;
 
 	// sum up damage over an entire frame, so
 	// shotgun blasts give a single big kick
@@ -1117,5 +1132,10 @@ struct edict_s
 	// common data blocks
 	moveinfo_t		moveinfo;
 	monsterinfo_t	monsterinfo;
+
+	// Elemental status effects
+	float burnduration;
+	float nextburn;
+	float iceduration;
 };
 

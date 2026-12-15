@@ -400,6 +400,9 @@ void G_RunFrame (void)
 		}
 
 		G_RunEntity (ent);
+
+		if (ent->inuse)
+			AffinityThink(ent);
 	}
 
 	// see if it is time to end a deathmatch

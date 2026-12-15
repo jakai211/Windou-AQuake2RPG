@@ -1616,7 +1616,15 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 		else
 			client->ps.pmove.pm_type = PM_NORMAL;
 
-		client->ps.pmove.gravity = sv_gravity->value;
+
+		// Changed Base Gravity to look for Air affinity
+		if (client->affinity == AFFINITY_AIR)
+			client->ps.pmove.gravity = sv_gravity->value * 0.5f;
+		else
+			client->ps.pmove.gravity = sv_gravity->value;
+
+
+
 		pm.s = client->ps.pmove;
 
 		for (i=0 ; i<3 ; i++)
@@ -1636,8 +1644,16 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 		// Fantasy haste spell
 		if (client->hasteduration > level.time)
 		{
-			pm.cmd.forwardmove *= 1.5f;
-			pm.cmd.sidemove *= 1.5f;
+			if (client->affinity == AFFINITY_AIR)
+			{
+				pm.cmd.forwardmove *= 2.0f;
+				pm.cmd.sidemove *= 2.0f;
+			}
+			else
+			{
+				pm.cmd.forwardmove *= 1.5f;
+				pm.cmd.sidemove *= 1.5f;
+			}
 		}
 
 		pm.trace = PM_trace;	// adds default parms
@@ -1779,10 +1795,30 @@ void ClientBeginServerFrame (edict_t *ent)
 	// Regenerate 5 mana per second
 	if (ent->health > 0 && client->mana < client->max_mana)
 	{
-		client->mana += 5.0f * FRAMETIME;
+		// Fantasy mana system
+		if (ent->health > 0)
+		{
+			if (client->affinity != AFFINITY_NONE)
+			{
+				client->mana -= AFFINITY_DRAIN * FRAMETIME;
 
-		if (client->mana > client->max_mana)
-			client->mana = client->max_mana;
+				if (client->mana <= 0)
+				{
+					client->mana = 0;
+					client->affinity = AFFINITY_NONE;
+
+					gi.cprintf(ent, PRINT_HIGH,
+						"Mana depleted. Affinity deactivated.\n");
+				}
+			}
+			else
+			{
+				client->mana += MANA_REGEN * FRAMETIME;
+
+				if (client->mana > client->max_mana)
+					client->mana = client->max_mana;
+			}
+		}
 	}
 
 	if (deathmatch->value &&

@@ -407,7 +407,7 @@ void M_MoveFrame (edict_t *self)
 	index = self->s.frame - move->firstframe;
 	if (move->frame[index].aifunc)
 		if (!(self->monsterinfo.aiflags & AI_HOLD_FRAME))
-			move->frame[index].aifunc (self, move->frame[index].dist * self->monsterinfo.scale);
+			move->frame[index].aifunc (self, move->frame[index].dist * self->monsterinfo.scale * (self->iceduration > level.time ? 0.5f : 1.0f));
 		else
 			move->frame[index].aifunc (self, 0);
 

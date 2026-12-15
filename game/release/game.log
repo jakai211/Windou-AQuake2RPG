@@ -1,4 +1,5 @@
 ﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(499,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
+  g_affinities.c
   g_ai.c
 C:\Users\jakai\Git\quake2-jakai\game\g_ai.c(771,47): warning C4100: 'dist': unreferenced formal parameter
   g_chase.c
@@ -14,7 +15,7 @@ C:\Users\jakai\Git\quake2-jakai\game\g_cmds.c(810,10): warning C4996: 'strcat': 
 C:\Users\jakai\Git\quake2-jakai\game\g_cmds.c(821,9): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\Git\quake2-jakai\game\g_cmds.c(828,8): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\Git\quake2-jakai\game\g_cmds.c(875,13): warning C4459: declaration of 'st' hides global declaration
-C:\Users\jakai\Git\quake2-jakai\game\g_local.h(456,21): message : see declaration of 'st'
+C:\Users\jakai\Git\quake2-jakai\game\g_local.h(467,21): message : see declaration of 'st'
 C:\Users\jakai\Git\quake2-jakai\game\g_cmds.c(897,9): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\Git\quake2-jakai\game\g_cmds.c(885,3): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\Git\quake2-jakai\game\g_cmds.c(893,4): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
@@ -148,7 +149,7 @@ C:\Users\jakai\Git\quake2-jakai\game\g_spawn.c(822,3): warning C4996: 'strncpy':
   g_spells.c
   g_svcmds.c
 C:\Users\jakai\Git\quake2-jakai\game\g_svcmds.c(244,14): warning C4459: declaration of 'game' hides global declaration
-C:\Users\jakai\Git\quake2-jakai\game\g_local.h(452,22): message : see declaration of 'game'
+C:\Users\jakai\Git\quake2-jakai\game\g_local.h(463,22): message : see declaration of 'game'
 C:\Users\jakai\Git\quake2-jakai\game\g_svcmds.c(249,3): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\Git\quake2-jakai\game\g_svcmds.c(251,3): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\Git\quake2-jakai\game\g_svcmds.c(255,6): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
@@ -200,7 +201,14 @@ C:\Users\jakai\Git\quake2-jakai\game\g_turret.c(278,98): warning C4100: 'point':
   g_utils.c
 C:\Users\jakai\Git\quake2-jakai\game\g_utils.c(396,9): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   g_weapon.c
-C:\Users\jakai\Git\quake2-jakai\game\g_weapon.c(455,68): warning C4100: 'plane': unreferenced formal parameter
+C:\Users\jakai\Git\quake2-jakai\game\g_weapon.c(456,68): warning C4100: 'plane': unreferenced formal parameter
+  Generating Code...
+C:\Users\jakai\Git\quake2-jakai\game\g_utils.c(215): warning C4706: assignment within conditional expression
+C:\Users\jakai\Git\quake2-jakai\game\g_utils.c(232): warning C4706: assignment within conditional expression
+C:\Users\jakai\Git\quake2-jakai\game\g_func.c(859): warning C4706: assignment within conditional expression
+C:\Users\jakai\Git\quake2-jakai\game\g_combat.c(249): warning C4701: potentially uninitialized local variable 'index' used
+C:\Users\jakai\Git\quake2-jakai\game\g_combat.c(209): warning C4701: potentially uninitialized local variable 'power' used
+  Compiling...
   m_actor.c
 C:\Users\jakai\Git\quake2-jakai\game\m_actor.c(230,65): warning C4100: 'damage': unreferenced formal parameter
 C:\Users\jakai\Git\quake2-jakai\game\m_actor.c(230,55): warning C4100: 'kick': unreferenced formal parameter
@@ -211,13 +219,6 @@ C:\Users\jakai\Git\quake2-jakai\game\m_actor.c(401,57): warning C4100: 'activato
 C:\Users\jakai\Git\quake2-jakai\game\m_actor.c(401,41): warning C4100: 'other': unreferenced formal parameter
 C:\Users\jakai\Git\quake2-jakai\game\m_actor.c(496,86): warning C4100: 'surf': unreferenced formal parameter
 C:\Users\jakai\Git\quake2-jakai\game\m_actor.c(496,67): warning C4100: 'plane': unreferenced formal parameter
-  Generating Code...
-C:\Users\jakai\Git\quake2-jakai\game\g_utils.c(215): warning C4706: assignment within conditional expression
-C:\Users\jakai\Git\quake2-jakai\game\g_utils.c(232): warning C4706: assignment within conditional expression
-C:\Users\jakai\Git\quake2-jakai\game\g_func.c(859): warning C4706: assignment within conditional expression
-C:\Users\jakai\Git\quake2-jakai\game\g_combat.c(249): warning C4701: potentially uninitialized local variable 'index' used
-C:\Users\jakai\Git\quake2-jakai\game\g_combat.c(209): warning C4701: potentially uninitialized local variable 'power' used
-  Compiling...
   m_berserk.c
 C:\Users\jakai\Git\quake2-jakai\game\m_berserk.c(39,45): warning C4100: 'other': unreferenced formal parameter
 C:\Users\jakai\Git\quake2-jakai\game\m_berserk.c(222,31): warning C4100: 'self': unreferenced formal parameter
@@ -354,6 +355,8 @@ C:\Users\jakai\Git\quake2-jakai\game\m_mutant.c(496,43): warning C4100: 'other':
 C:\Users\jakai\Git\quake2-jakai\game\m_mutant.c(574,91): warning C4100: 'point': unreferenced formal parameter
 C:\Users\jakai\Git\quake2-jakai\game\m_mutant.c(574,62): warning C4100: 'attacker': unreferenced formal parameter
 C:\Users\jakai\Git\quake2-jakai\game\m_mutant.c(574,42): warning C4100: 'inflictor': unreferenced formal parameter
+  Generating Code...
+  Compiling...
   m_parasite.c
 C:\Users\jakai\Git\quake2-jakai\game\m_parasite.c(65,46): warning C4100: 'other': unreferenced formal parameter
 C:\Users\jakai\Git\quake2-jakai\game\m_parasite.c(275,68): warning C4100: 'damage': unreferenced formal parameter
@@ -362,8 +365,6 @@ C:\Users\jakai\Git\quake2-jakai\game\m_parasite.c(275,45): warning C4100: 'other
 C:\Users\jakai\Git\quake2-jakai\game\m_parasite.c(471,93): warning C4100: 'point': unreferenced formal parameter
 C:\Users\jakai\Git\quake2-jakai\game\m_parasite.c(471,64): warning C4100: 'attacker': unreferenced formal parameter
 C:\Users\jakai\Git\quake2-jakai\game\m_parasite.c(471,44): warning C4100: 'inflictor': unreferenced formal parameter
-  Generating Code...
-  Compiling...
   m_soldier.c
 C:\Users\jakai\Git\quake2-jakai\game\m_soldier.c(409,67): warning C4100: 'damage': unreferenced formal parameter
 C:\Users\jakai\Git\quake2-jakai\game\m_soldier.c(409,57): warning C4100: 'kick': unreferenced formal parameter

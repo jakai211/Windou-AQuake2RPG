@@ -89,7 +89,10 @@ void Cmd_Cast_f(edict_t* ent)
         }
 
         ent->client->mana -= 20;
-        ent->client->hasteduration = level.time + 10.0f;
+        if(ent->client->affinity == AFFINITY_AIR)
+            ent->client->hasteduration = level.time + 15.0f;
+        else
+            ent->client->hasteduration = level.time + 10.0f;
 
         gi.cprintf(ent, PRINT_HIGH, "Haste activated!\n");
     }

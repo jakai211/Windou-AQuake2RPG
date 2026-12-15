@@ -138,5 +138,4 @@ C:\Users\jakai\Git\quake2-jakai\win32\rw_dib.c(366,67): warning C4057: 'function
 C:\Users\jakai\Git\quake2-jakai\win32\rw_imp.c(49,48): warning C4459: declaration of 'vid_fullscreen' hides global declaration
 C:\Users\jakai\Git\quake2-jakai\ref_soft\r_local.h(575,16): message : see declaration of 'vid_fullscreen'
   Generating Code...
-C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppCommon.targets(1074,5): error MSB6006: "link.exe" exited with code 1181.
 LINK : fatal error LNK1181: cannot open input file '.\..\release\\.obj'
