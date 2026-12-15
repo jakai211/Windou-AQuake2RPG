@@ -57,10 +57,83 @@ void Cmd_Cast_f(edict_t* ent)
             ent->client->max_mana);
     }
 
+    //Leap Spell
+    else if (Q_stricmp(spell, "leap") == 0)
+    {
+        if (ent->client->mana < 15)
+        {
+            gi.cprintf(ent, PRINT_HIGH, "Not enough mana.\n");
+            return;
+        }
+
+        if (!ent->groundentity)
+        {
+            gi.cprintf(ent, PRINT_HIGH, "You must be on the ground.\n");
+            return;
+        }
+
+        ent->client->mana -= 15;
+        ent->velocity[2] = 600;
+        ent->groundentity = NULL;
+
+        gi.cprintf(ent, PRINT_HIGH, "Leap activated!\n");
+    }
+
+    //Haste Spell
+    else if (Q_stricmp(spell, "haste") == 0)
+    {
+        if (ent->client->mana < 20)
+        {
+            gi.cprintf(ent, PRINT_HIGH, "Not enough mana.\n");
+            return;
+        }
+
+        ent->client->mana -= 20;
+        ent->client->hasteduration = level.time + 10.0f;
+
+        gi.cprintf(ent, PRINT_HIGH, "Haste activated!\n");
+    }
+
+    //Telekenesis Spell
+    else if (Q_stricmp(spell, "telekinesis") == 0)
+    {
+        vec3_t start, forward, end;
+        trace_t tr;
+
+        if (ent->client->mana < 15)
+        {
+            gi.cprintf(ent, PRINT_HIGH, "Not enough mana.\n");
+            return;
+        }
+
+        VectorCopy(ent->s.origin, start);
+        start[2] += ent->viewheight;
+
+        AngleVectors(ent->client->v_angle, forward, NULL, NULL);
+
+        VectorMA(start, 512, forward, end);
+
+        tr = gi.trace(start, NULL, NULL, end, ent, MASK_SHOT);
+
+        if (tr.ent && tr.ent->classname && tr.ent->use &&
+            Q_stricmp(tr.ent->classname, "func_button") == 0)
+        {
+            ent->client->mana -= 15;
+
+            tr.ent->use(tr.ent, ent, ent);
+
+            gi.cprintf(ent, PRINT_HIGH, "Telekinesis activated!\n");
+        }
+        else
+        {
+            gi.cprintf(ent, PRINT_HIGH, "No valid target.\n");
+        }
+    }
+
     // Unknown spell
     else
     {
         gi.cprintf(ent, PRINT_HIGH,
-            "Unknown spell. Type fantasyhelp.\n");
+            "Available spells: heal, light, leap, haste, telekinesis\n");
     }
 }

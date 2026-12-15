@@ -756,7 +756,11 @@ void G_SetClientEffects (edict_t *ent)
 	// Fantasy light spell
 	if (ent->client->lightduration > level.time)
 	{
-		ent->s.effects |= EF_HYPERBLASTER;
+		gi.WriteByte(svc_temp_entity);
+		gi.WriteByte(TE_FLASHLIGHT);
+		gi.WritePosition(ent->s.origin);
+		gi.WriteShort(ent - g_edicts);
+		gi.multicast(ent->s.origin, MULTICAST_PVS);
 	}
 
 	if (ent->powerarmor_time > level.time)

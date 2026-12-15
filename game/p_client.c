@@ -1633,6 +1633,13 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 
 		pm.cmd = *ucmd;
 
+		// Fantasy haste spell
+		if (client->hasteduration > level.time)
+		{
+			pm.cmd.forwardmove *= 1.5f;
+			pm.cmd.sidemove *= 1.5f;
+		}
+
 		pm.trace = PM_trace;	// adds default parms
 		pm.pointcontents = gi.pointcontents;
 
