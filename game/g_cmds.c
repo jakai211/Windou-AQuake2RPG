@@ -912,6 +912,55 @@ void Cmd_FantasyHelp_f(edict_t* ent)
 		"Spells consume regenerating mana.\n");
 }
 
+void Cmd_CycleSpell_f(edict_t* ent)
+{
+	static const char* spells[] = {
+		"Heal",
+		"Light",
+		"Leap",
+		"Haste",
+		"Telekinesis"
+	};
+
+	static const char* affinities[] = {
+		"Fire",
+		"Ice",
+		"Air",
+		"Earth",
+		"Lightning"
+	};
+
+	int direction = 1;
+
+	if (!Q_stricmp(gi.argv(1), "prev"))
+		direction = -1;
+
+	if (!ent->client->pers.weapon)
+		return;
+
+	if (!Q_stricmp(
+		ent->client->pers.weapon->pickup_name,
+		"Utility Wand"))
+	{
+		ent->client->selectedspell =
+			(ent->client->selectedspell +
+				direction + SPELL_COUNT) % SPELL_COUNT;
+
+		gi.centerprintf(ent, "Selected spell: %s",
+			spells[ent->client->selectedspell]);
+	}
+	else if (!Q_stricmp(
+		ent->client->pers.weapon->pickup_name,
+		"Elemental Wand"))
+	{
+		ent->client->selectedaffinity =
+			(ent->client->selectedaffinity +
+				direction + 5) % 5;
+
+		gi.centerprintf(ent, "Selected affinity: %s",
+			affinities[ent->client->selectedaffinity]);
+	}
+}
 
 /*
 =================
@@ -973,6 +1022,8 @@ void ClientCommand (edict_t *ent)
 		Cmd_Ring_f(ent);
 	else if (Q_stricmp(cmd, "armor") == 0)
 		Cmd_Armor_f(ent);
+	else if (Q_stricmp(cmd, "cyclespell") == 0)
+		Cmd_CycleSpell_f(ent);
 	else if (Q_stricmp (cmd, "give") == 0)
 		Cmd_Give_f (ent);
 	else if (Q_stricmp (cmd, "god") == 0)

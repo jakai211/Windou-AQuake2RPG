@@ -253,6 +253,13 @@ typedef struct
 #define ARMOR_LEGGINGS    4
 #define ARMOR_BOOTS       8
 
+#define SPELL_HEAL          0
+#define SPELL_LIGHT         1
+#define SPELL_LEAP          2
+#define SPELL_HASTE         3
+#define SPELL_TELEKINESIS   4
+#define SPELL_COUNT         5
+
 typedef struct gitem_s
 {
 	char		*classname;	// spawning name
@@ -786,6 +793,10 @@ void Cmd_Ring_f(edict_t* ent);
 void AccessoryThink(edict_t* ent);
 void Cmd_Armor_f(edict_t* ent);
 float ArmorResistance(edict_t* ent);
+void FantasyMelee(edict_t* ent, int damage, float range);
+void CastSpell(edict_t* ent, const char* name);
+void ToggleAffinity(edict_t* ent, const char* name);
+void Cmd_CycleSpell_f(edict_t* ent);
 
 
 //
@@ -944,6 +955,8 @@ struct gclient_s
 	int			rings;
 	int			equippedarmor;
 	float		nextheal;
+	int			selectedspell;
+	int			selectedaffinity;
 
 	// sum up damage over an entire frame, so
 	// shotgun blasts give a single big kick

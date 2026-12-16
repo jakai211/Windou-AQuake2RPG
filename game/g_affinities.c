@@ -1,6 +1,6 @@
 #include "g_local.h"
 
-void Cmd_Affinity_f(edict_t* ent)
+void ToggleAffinity(edict_t *ent, const char *name)
 {
     char* element;
     int selected;
@@ -54,6 +54,12 @@ void Cmd_Affinity_f(edict_t* ent)
 
 
 }
+
+void Cmd_Affinity_f(edict_t* ent)
+{
+    ToggleAffinity(ent, gi.argv(1));
+}
+
 void AffinityHit(edict_t* attacker, edict_t* target)
 {
     edict_t* enemy;

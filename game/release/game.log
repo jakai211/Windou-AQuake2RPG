@@ -1,6 +1,7 @@
 ﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(499,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
   g_accessories.c
   g_affinities.c
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_affinities.c(3,47): warning C4100: 'name': unreferenced formal parameter
   g_ai.c
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_ai.c(771,47): warning C4100: 'dist': unreferenced formal parameter
   g_armor.c
@@ -17,7 +18,7 @@ C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_cmds.c(810,10): wa
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_cmds.c(821,9): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_cmds.c(828,8): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_cmds.c(875,13): warning C4459: declaration of 'st' hides global declaration
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_local.h(478,21): message : see declaration of 'st'
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_local.h(485,21): message : see declaration of 'st'
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_cmds.c(897,9): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_cmds.c(885,3): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_cmds.c(893,4): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
@@ -149,9 +150,10 @@ C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spawn.c(812,10): w
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spawn.c(819,3): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spawn.c(822,3): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   g_spells.c
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spells.c(3,42): warning C4100: 'name': unreferenced formal parameter
   g_svcmds.c
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_svcmds.c(244,14): warning C4459: declaration of 'game' hides global declaration
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_local.h(474,22): message : see declaration of 'game'
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_local.h(481,22): message : see declaration of 'game'
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_svcmds.c(249,3): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_svcmds.c(251,3): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_svcmds.c(255,6): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
@@ -208,7 +210,7 @@ C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_combat.c(209): war
   g_utils.c
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_utils.c(396,9): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   g_weapon.c
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_weapon.c(456,68): warning C4100: 'plane': unreferenced formal parameter
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_weapon.c(455,68): warning C4100: 'plane': unreferenced formal parameter
   m_actor.c
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\m_actor.c(230,65): warning C4100: 'damage': unreferenced formal parameter
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\m_actor.c(230,55): warning C4100: 'kick': unreferenced formal parameter
@@ -396,12 +398,12 @@ C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(179,43): 
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(179,28): warning C4100: 'self': unreferenced formal parameter
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(211,46): warning C4100: 'inflictor': unreferenced formal parameter
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(501,91): warning C4100: 'point': unreferenced formal parameter
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(931,89): warning C4100: 'point': unreferenced formal parameter
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(931,60): warning C4100: 'attacker': unreferenced formal parameter
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(931,40): warning C4100: 'inflictor': unreferenced formal parameter
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(1377,10): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(1382,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(1422,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(945,89): warning C4100: 'point': unreferenced formal parameter
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(945,60): warning C4100: 'attacker': unreferenced formal parameter
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(945,40): warning C4100: 'inflictor': unreferenced formal parameter
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(1395,10): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(1400,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_client.c(1440,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   p_hud.c
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_hud.c(234,11): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_hud.c(245,10): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.

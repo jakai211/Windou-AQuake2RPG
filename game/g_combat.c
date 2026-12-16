@@ -382,6 +382,29 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 	int			asave;
 	int			psave;
 	int			te_sparks;
+	vec3_t		shieldforward;
+	vec3_t		attackdirection;
+	
+	if (targ->client &&
+		targ->client->pers.weapon &&
+		!Q_stricmp(targ->client->pers.weapon->pickup_name, "Shield") &&
+		(targ->client->buttons & BUTTON_ATTACK) &&
+		attacker && attacker != targ)
+	{
+		AngleVectors(targ->client->v_angle,
+			shieldforward, NULL, NULL);
+
+		VectorSubtract(attacker->s.origin,
+			targ->s.origin, attackdirection);
+
+		VectorNormalize(attackdirection);
+
+		if (DotProduct(shieldforward, attackdirection) > 0.5f)
+		{
+			damage = (int)(damage * 0.2f);
+		}
+	}
+
 
 	if (!targ->takedamage)
 		return;

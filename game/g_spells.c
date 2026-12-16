@@ -1,6 +1,6 @@
 #include "g_local.h"
 
-void Cmd_Cast_f(edict_t* ent)
+void CastSpell(edict_t* ent, const char* name)
 {
     char* spell;
 
@@ -139,4 +139,9 @@ void Cmd_Cast_f(edict_t* ent)
         gi.cprintf(ent, PRINT_HIGH,
             "Available spells: heal, light, leap, haste, telekinesis\n");
     }
+}
+
+void Cmd_Cast_f(edict_t* ent)
+{
+    CastSpell(ent, gi.argv(1));
 }

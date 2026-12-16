@@ -379,7 +379,14 @@ A generic function to handle the basics of weapon thinking
 
 void Weapon_Generic (edict_t *ent, int FRAME_ACTIVATE_LAST, int FRAME_FIRE_LAST, int FRAME_IDLE_LAST, int FRAME_DEACTIVATE_LAST, int *pause_frames, int *fire_frames, void (*fire)(edict_t *ent))
 {
-	int		n;
+	int			n;
+	qboolean	iswand;
+
+	iswand = ent->client->pers.weapon &&
+		(!Q_stricmp(ent->client->pers.weapon->pickup_name,
+			"Utility Wand") ||
+			!Q_stricmp(ent->client->pers.weapon->pickup_name,
+				"Elemental Wand"));
 
 	if(ent->deadflag || ent->s.modelindex != 255) // VWep animations screw up corpses
 	{
@@ -451,7 +458,7 @@ void Weapon_Generic (edict_t *ent, int FRAME_ACTIVATE_LAST, int FRAME_FIRE_LAST,
 
 	if (ent->client->weaponstate == WEAPON_READY)
 	{
-		if ( ((ent->client->latched_buttons|ent->client->buttons) & BUTTON_ATTACK) )
+		if ((iswand ? ent->client->latched_buttons : (ent->client->latched_buttons | ent->client->buttons)) & BUTTON_ATTACK)
 		{
 			ent->client->latched_buttons &= ~BUTTON_ATTACK;
 			if ((!ent->client->ammo_index) || 
@@ -869,12 +876,62 @@ void Weapon_Blaster_Fire (edict_t *ent)
 	ent->client->ps.gunframe++;
 }
 
+//Fantasy Weapon Implentations 
+
+static void FantasySword_Fire(edict_t* ent)
+{
+	FantasyMelee(ent, 35, 80);
+	ent->client->ps.gunframe++;
+}
+
+static void FantasyGreatsword_Fire(edict_t* ent)
+{
+	FantasyMelee(ent, 80, 100);
+	ent->client->ps.gunframe++;
+}
+
+static void FantasyShield_Fire(edict_t* ent)
+{
+	ent->client->ps.gunframe++;
+}
+
+static void FantasyUtilityWand_Fire(edict_t* ent)
+{
+	static const char* spells[] = {
+		"heal",
+		"light",
+		"leap",
+		"haste",
+		"telekinesis"
+	};
+
+	CastSpell(ent, spells[ent->client->selectedspell]);
+
+	ent->client->ps.gunframe++;
+}
+
+static void FantasyElementalWand_Fire(edict_t* ent)
+{
+	static const char* affinities[] = {
+		"fire",
+		"ice",
+		"air",
+		"earth",
+		"lightning"
+	};
+
+	ToggleAffinity(ent,
+		affinities[ent->client->selectedaffinity]);
+
+	ent->client->ps.gunframe++;
+}
+
 void Weapon_Blaster (edict_t *ent)
 {
 	static int	pause_frames[]	= {19, 32, 0};
 	static int	fire_frames[]	= {5, 0};
 
-	Weapon_Generic (ent, 4, 8, 52, 55, pause_frames, fire_frames, Weapon_Blaster_Fire);
+	Weapon_Generic (ent, 4, 8, 52, 55, pause_frames, fire_frames, FantasySword_Fire);
 }
 
 
@@ -950,9 +1007,9 @@ void Weapon_HyperBlaster_Fire (edict_t *ent)
 void Weapon_HyperBlaster (edict_t *ent)
 {
 	static int	pause_frames[]	= {0};
-	static int	fire_frames[]	= {6, 7, 8, 9, 10, 11, 0};
+	static int	fire_frames[]	= {6, 0};
 
-	Weapon_Generic (ent, 5, 20, 49, 53, pause_frames, fire_frames, Weapon_HyperBlaster_Fire);
+	Weapon_Generic (ent, 5, 20, 49, 53, pause_frames, fire_frames, FantasyUtilityWand_Fire);
 }
 
 /*
@@ -1245,7 +1302,7 @@ void Weapon_Shotgun (edict_t *ent)
 	static int	pause_frames[]	= {22, 28, 34, 0};
 	static int	fire_frames[]	= {8, 9, 0};
 
-	Weapon_Generic (ent, 7, 18, 36, 39, pause_frames, fire_frames, weapon_shotgun_fire);
+	Weapon_Generic (ent, 7, 18, 36, 39, pause_frames, fire_frames, FantasyShield_Fire);
 }
 
 
@@ -1299,7 +1356,7 @@ void Weapon_SuperShotgun (edict_t *ent)
 	static int	pause_frames[]	= {29, 42, 57, 0};
 	static int	fire_frames[]	= {7, 0};
 
-	Weapon_Generic (ent, 6, 17, 57, 61, pause_frames, fire_frames, weapon_supershotgun_fire);
+	Weapon_Generic (ent, 6, 17, 57, 61, pause_frames, fire_frames, FantasyGreatsword_Fire);
 }
 
 
@@ -1365,7 +1422,7 @@ void Weapon_Railgun (edict_t *ent)
 	static int	pause_frames[]	= {56, 0};
 	static int	fire_frames[]	= {4, 0};
 
-	Weapon_Generic (ent, 3, 18, 56, 61, pause_frames, fire_frames, weapon_railgun_fire);
+	Weapon_Generic (ent, 3, 18, 56, 61, pause_frames, fire_frames, FantasyElementalWand_Fire);
 }
 
 

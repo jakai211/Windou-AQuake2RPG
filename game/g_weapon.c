@@ -326,7 +326,6 @@ void blaster_touch (edict_t *self, edict_t *other, cplane_t *plane, csurface_t *
 		else
 			mod = MOD_BLASTER;
 		T_Damage (other, self, self->owner, self->velocity, self->s.origin, plane->normal, self->dmg, 1, DAMAGE_ENERGY, mod);
-		AffinityHit(self->owner, other);
 	}
 	else
 	{
@@ -914,4 +913,30 @@ void fire_bfg (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed, f
 		check_dodge (self, bfg->s.origin, dir, speed);
 
 	gi.linkentity (bfg);
+}
+
+void FantasyMelee(edict_t* ent, int damage, float range)
+{
+	vec3_t start;
+	vec3_t forward;
+	vec3_t end;
+	trace_t tr;
+
+	AngleVectors(ent->client->v_angle, forward, NULL, NULL);
+
+	VectorCopy(ent->s.origin, start);
+	start[2] += ent->viewheight;
+
+	VectorMA(start, range, forward, end);
+
+	tr = gi.trace(start, NULL, NULL, end, ent, MASK_SHOT);
+
+	if (tr.ent && tr.ent->takedamage)
+	{
+		T_Damage(tr.ent, ent, ent, forward,
+			tr.endpos, tr.plane.normal,
+			damage, 50, 0, MOD_UNKNOWN);
+
+		AffinityHit(ent, tr.ent);
+	}
 }

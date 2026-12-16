@@ -610,9 +610,23 @@ void InitClientPersistant (gclient_t *client)
 
 	memset (&client->pers, 0, sizeof(client->pers));
 
-	item = FindItem("Blaster");
+	item = FindItem("Sword");
+
 	client->pers.selected_item = ITEM_INDEX(item);
-	client->pers.inventory[client->pers.selected_item] = 1;
+	client->pers.inventory[ITEM_INDEX(item)] = 1;
+	client->pers.weapon = item;
+
+	client->pers.inventory[
+		ITEM_INDEX(FindItem("Greatsword"))] = 1;
+
+	client->pers.inventory[
+		ITEM_INDEX(FindItem("Shield"))] = 1;
+
+	client->pers.inventory[
+		ITEM_INDEX(FindItem("Utility Wand"))] = 1;
+
+	client->pers.inventory[
+		ITEM_INDEX(FindItem("Elemental Wand"))] = 1;
 
 	client->pers.weapon = item;
 
@@ -1155,8 +1169,12 @@ void PutClientInServer (edict_t *ent)
 	if (client->pers.health <= 0)
 		InitClientPersistant(client);
 	client->resp = resp;
+	
+	//initialize mana and spells #Fantasy
 	client->mana = 100;
 	client->max_mana = 100;
+	client->selectedspell = SPELL_HEAL;
+	client->selectedaffinity = 0;
 
 	// copy some data from the client to the entity
 	FetchClientEntData (ent);
@@ -1661,6 +1679,14 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 		{
 			pm.cmd.forwardmove *= 1.25f;
 			pm.cmd.sidemove *= 1.25f;
+		}
+
+		if (client->pers.weapon &&
+			!Q_stricmp(client->pers.weapon->pickup_name, "Shield") &&
+			(ucmd->buttons & BUTTON_ATTACK))
+		{
+			pm.cmd.forwardmove *= 0.5f;
+			pm.cmd.sidemove *= 0.5f;
 		}
 
 		pm.trace = PM_trace;	// adds default parms
