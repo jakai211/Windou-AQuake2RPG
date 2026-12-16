@@ -50,3 +50,13 @@ float ArmorResistance(edict_t* ent)
 
     return resistance;
 }
+
+void Use_FantasyArmor(edict_t* ent, gitem_t* item)
+{
+    ent->client->equippedarmor ^= item->tag;
+
+    gi.cprintf(ent, PRINT_HIGH, "%s %s\n",
+        item->pickup_name,
+        (ent->client->equippedarmor & item->tag)
+        ? "equipped" : "unequipped");
+}

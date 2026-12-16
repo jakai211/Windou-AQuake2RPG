@@ -628,6 +628,16 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.inventory[
 		ITEM_INDEX(FindItem("Elemental Wand"))] = 1;
 
+	client->pers.inventory[ITEM_INDEX(FindItem("Helmet"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Chestplate"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Leggings"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Boots"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Ring of Vitality"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Ring of Protection"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Ring of Regeneration"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Ring of Swiftness"))] = 1;
+	client->pers.inventory[ITEM_INDEX(FindItem("Ring of Wisdom"))] = 1;
+
 	client->pers.weapon = item;
 
 	client->pers.health			= 100;

@@ -1,11 +1,29 @@
 #include "g_local.h"
 
+static void ToggleRing(edict_t* ent, int ring)
+{
+    ent->client->rings ^= ring;
+
+    if (ring == RING_VITALITY)
+    {
+        if (ent->client->rings & RING_VITALITY)
+        {
+            ent->max_health += 25;
+        }
+        else
+        {
+            ent->max_health -= 25;
+
+            if (ent->health > ent->max_health)
+                ent->health = ent->max_health;
+        }
+    }
+}
+
 void Cmd_Ring_f(edict_t* ent)
 {
-    char* name;
+    char* name = gi.argv(1);
     int ring = 0;
-
-    name = gi.argv(1);
 
     if (!Q_stricmp(name, "vitality"))
         ring = RING_VITALITY;
@@ -23,25 +41,18 @@ void Cmd_Ring_f(edict_t* ent)
         return;
     }
 
-    ent->client->rings ^= ring;
+    ToggleRing(ent, ring);
+}
 
-    if (ring == RING_VITALITY)
-    {
-        if (ent->client->rings & RING_VITALITY)
-        {
-            ent->max_health += 25;
-        }
-        else
-        {
-            ent->max_health -= 25;
+void Use_FantasyRing(edict_t* ent, gitem_t* item)
+{
+    ToggleRing(ent, item->tag);
 
-            if (ent->health > ent->max_health)
-                ent->health = ent->max_health;
-        }
-    }
-
-        ent->client->pers.max_health = ent->max_health;
-    }
+    gi.cprintf(ent, PRINT_HIGH, "%s %s\n",
+        item->pickup_name,
+        (ent->client->rings & item->tag)
+        ? "equipped" : "unequipped");
+}
 
 
 void AccessoryThink(edict_t* ent)

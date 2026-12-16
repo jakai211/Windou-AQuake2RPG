@@ -648,6 +648,32 @@ void SpawnEntities (char *mapname, char *entities, char *spawnpoint)
 char *single_statusbar = 
 "yb	-24 "
 
+
+//Fantasy Mod Hud INFO
+"xl 8 yt 8 string2 \"WINDOU\" "
+
+"xl 8 yt 24 string \"Mana:\" "
+"xl 56 yt 24 num 3 18 "
+
+"xl 8 yt 56 string \"Spell:\" "
+"xl 96 yt 56 stat_string 19 "
+
+"xl 8 yt 68 string \"Element:\" "
+"xl 96 yt 68 stat_string 20 "
+
+"xl 8 yt 80 string \"Active:\" "
+"xl 96 yt 80 stat_string 21 "
+
+"xl 8 yt 96 string \"Armor:\" "
+"xl 96 yt 96 num 1 22 "
+"xl 112 yt 96 string \"/4\" "
+
+"xl 8 yt 124 string \"Rings:\" "
+"xl 96 yt 124 num 1 23 "
+"xl 112 yt 124 string \"/5\" "
+
+
+
 // health
 "xv	0 "
 "hnum "
@@ -840,6 +866,19 @@ void SP_worldspawn (edict_t *ent)
 		gi.configstring (CS_STATUSBAR, dm_statusbar);
 	else
 		gi.configstring (CS_STATUSBAR, single_statusbar);
+
+	gi.configstring(CS_FANTASY_SPELLS + 0, "Heal");
+	gi.configstring(CS_FANTASY_SPELLS + 1, "Light");
+	gi.configstring(CS_FANTASY_SPELLS + 2, "Leap");
+	gi.configstring(CS_FANTASY_SPELLS + 3, "Haste");
+	gi.configstring(CS_FANTASY_SPELLS + 4, "Telekinesis");
+
+	gi.configstring(CS_FANTASY_AFFINITIES + 0, "None");
+	gi.configstring(CS_FANTASY_AFFINITIES + 1, "Fire");
+	gi.configstring(CS_FANTASY_AFFINITIES + 2, "Ice");
+	gi.configstring(CS_FANTASY_AFFINITIES + 3, "Air");
+	gi.configstring(CS_FANTASY_AFFINITIES + 4, "Earth");
+	gi.configstring(CS_FANTASY_AFFINITIES + 5, "Lightning");
 
 	//---------------
 

@@ -260,6 +260,16 @@ typedef struct
 #define SPELL_TELEKINESIS   4
 #define SPELL_COUNT         5
 
+#define STAT_MANA               18
+#define STAT_UTILITY_SPELL      19
+#define STAT_SELECTED_AFFINITY  20
+#define STAT_ACTIVE_AFFINITY    21
+#define STAT_ARMOR_COUNT        22
+#define STAT_RING_COUNT         23
+
+#define CS_FANTASY_SPELLS       (CS_GENERAL)
+#define CS_FANTASY_AFFINITIES   (CS_GENERAL + 5)
+
 typedef struct gitem_s
 {
 	char		*classname;	// spawning name
@@ -797,6 +807,8 @@ void FantasyMelee(edict_t* ent, int damage, float range);
 void CastSpell(edict_t* ent, const char* name);
 void ToggleAffinity(edict_t* ent, const char* name);
 void Cmd_CycleSpell_f(edict_t* ent);
+void Use_FantasyArmor(edict_t* ent, gitem_t* item);
+void Use_FantasyRing(edict_t* ent, gitem_t* item);
 
 
 //

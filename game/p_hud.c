@@ -375,6 +375,8 @@ void G_SetStats (edict_t *ent)
 	gitem_t		*item;
 	int			index, cells;
 	int			power_armor_type;
+	int			armorCount;
+	int			ringCount;
 
 	//
 	// health
@@ -477,6 +479,46 @@ void G_SetStats (edict_t *ent)
 		ent->client->ps.stats[STAT_SELECTED_ICON] = gi.imageindex (itemlist[ent->client->pers.selected_item].icon);
 
 	ent->client->ps.stats[STAT_SELECTED_ITEM] = ent->client->pers.selected_item;
+
+	// Fantasy HUD
+	armorCount = 0;
+	ringCount = 0;
+
+	if (ent->client->equippedarmor & ARMOR_HELMET)
+		armorCount++;
+	if (ent->client->equippedarmor & ARMOR_CHESTPLATE)
+		armorCount++;
+	if (ent->client->equippedarmor & ARMOR_LEGGINGS)
+		armorCount++;
+	if (ent->client->equippedarmor & ARMOR_BOOTS)
+		armorCount++;
+
+	if (ent->client->rings & RING_VITALITY)
+		ringCount++;
+	if (ent->client->rings & RING_PROTECTION)
+		ringCount++;
+	if (ent->client->rings & RING_REGENERATION)
+		ringCount++;
+	if (ent->client->rings & RING_SWIFTNESS)
+		ringCount++;
+	if (ent->client->rings & RING_WISDOM)
+		ringCount++;
+
+	ent->client->ps.stats[STAT_MANA] =
+		(int)ent->client->mana;
+
+	ent->client->ps.stats[STAT_UTILITY_SPELL] =
+		CS_FANTASY_SPELLS + ent->client->selectedspell;
+
+	ent->client->ps.stats[STAT_SELECTED_AFFINITY] =
+		CS_FANTASY_AFFINITIES + ent->client->selectedaffinity + 1;
+
+	ent->client->ps.stats[STAT_ACTIVE_AFFINITY] =
+		CS_FANTASY_AFFINITIES + ent->client->affinity;
+
+	ent->client->ps.stats[STAT_ARMOR_COUNT] = armorCount;
+
+	ent->client->ps.stats[STAT_RING_COUNT] = ringCount;
 
 	//
 	// layouts

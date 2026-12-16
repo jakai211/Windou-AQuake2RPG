@@ -1141,6 +1141,71 @@ gitem_t	itemlist[] =
 	// ARMOR
 	//
 
+{
+	"fantasy_helmet",
+	NULL, Use_FantasyArmor, NULL, NULL,
+	NULL, NULL, 0, NULL,
+	"i_bodyarmor", "Helmet", 0,
+	0, NULL, IT_ARMOR, 0, NULL, ARMOR_HELMET, ""
+},
+{
+	"fantasy_chestplate",
+	NULL, Use_FantasyArmor, NULL, NULL,
+	NULL, NULL, 0, NULL,
+	"i_bodyarmor", "Chestplate", 0,
+	0, NULL, IT_ARMOR, 0, NULL, ARMOR_CHESTPLATE, ""
+},
+{
+	"fantasy_leggings",
+	NULL, Use_FantasyArmor, NULL, NULL,
+	NULL, NULL, 0, NULL,
+	"i_bodyarmor", "Leggings", 0,
+	0, NULL, IT_ARMOR, 0, NULL, ARMOR_LEGGINGS, ""
+},
+{
+	"fantasy_boots",
+	NULL, Use_FantasyArmor, NULL, NULL,
+	NULL, NULL, 0, NULL,
+	"i_bodyarmor", "Boots", 0,
+	0, NULL, IT_ARMOR, 0, NULL, ARMOR_BOOTS, ""
+},
+
+{
+	"fantasy_ring_vitality",
+	NULL, Use_FantasyRing, NULL, NULL,
+	NULL, NULL, 0, NULL,
+	"p_quad", "Ring of Vitality", 0,
+	0, NULL, IT_POWERUP, 0, NULL, RING_VITALITY, ""
+},
+{
+	"fantasy_ring_protection",
+	NULL, Use_FantasyRing, NULL, NULL,
+	NULL, NULL, 0, NULL,
+	"p_quad", "Ring of Protection", 0,
+	0, NULL, IT_POWERUP, 0, NULL, RING_PROTECTION, ""
+},
+{
+	"fantasy_ring_regeneration",
+	NULL, Use_FantasyRing, NULL, NULL,
+	NULL, NULL, 0, NULL,
+	"p_quad", "Ring of Regeneration", 0,
+	0, NULL, IT_POWERUP, 0, NULL, RING_REGENERATION, ""
+},
+{
+	"fantasy_ring_swiftness",
+	NULL, Use_FantasyRing, NULL, NULL,
+	NULL, NULL, 0, NULL,
+	"p_quad", "Ring of Swiftness", 0,
+	0, NULL, IT_POWERUP, 0, NULL, RING_SWIFTNESS, ""
+},
+{
+	"fantasy_ring_wisdom",
+	NULL, Use_FantasyRing, NULL, NULL,
+	NULL, NULL, 0, NULL,
+	"p_quad", "Ring of Wisdom", 0,
+	0, NULL, IT_POWERUP, 0, NULL, RING_WISDOM, ""
+},
+
 /*QUAKED item_armor_body (.3 .3 1) (-16 -16 -16) (16 16 16)
 */
 	{
