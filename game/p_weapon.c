@@ -133,12 +133,19 @@ qboolean Pickup_Weapon (edict_t *ent, edict_t *other)
 
 	if (!(ent->spawnflags & DROPPED_ITEM) )
 	{
-		// give them some ammo with it
-		ammo = FindItem (ent->item->ammo);
-		if ( (int)dmflags->value & DF_INFINITE_AMMO )
-			Add_Ammo (other, ammo, 1000);
-		else
-			Add_Ammo (other, ammo, ammo->quantity);
+		// Give ammunition only to weapons that require it
+		if (ent->item->ammo)
+		{
+			ammo = FindItem(ent->item->ammo);
+
+			if (ammo)
+			{
+				if ((int)dmflags->value & DF_INFINITE_AMMO)
+					Add_Ammo(other, ammo, 1000);
+				else
+					Add_Ammo(other, ammo, ammo->quantity);
+			}
+		}
 
 		if (! (ent->spawnflags & DROPPED_PLAYER_ITEM) )
 		{
@@ -231,45 +238,9 @@ void ChangeWeapon (edict_t *ent)
 NoAmmoWeaponChange
 =================
 */
-void NoAmmoWeaponChange (edict_t *ent)
+void NoAmmoWeaponChange(edict_t* ent)
 {
-	if ( ent->client->pers.inventory[ITEM_INDEX(FindItem("slugs"))]
-		&&  ent->client->pers.inventory[ITEM_INDEX(FindItem("railgun"))] )
-	{
-		ent->client->newweapon = FindItem ("railgun");
-		return;
-	}
-	if ( ent->client->pers.inventory[ITEM_INDEX(FindItem("cells"))]
-		&&  ent->client->pers.inventory[ITEM_INDEX(FindItem("hyperblaster"))] )
-	{
-		ent->client->newweapon = FindItem ("hyperblaster");
-		return;
-	}
-	if ( ent->client->pers.inventory[ITEM_INDEX(FindItem("bullets"))]
-		&&  ent->client->pers.inventory[ITEM_INDEX(FindItem("chaingun"))] )
-	{
-		ent->client->newweapon = FindItem ("chaingun");
-		return;
-	}
-	if ( ent->client->pers.inventory[ITEM_INDEX(FindItem("bullets"))]
-		&&  ent->client->pers.inventory[ITEM_INDEX(FindItem("machinegun"))] )
-	{
-		ent->client->newweapon = FindItem ("machinegun");
-		return;
-	}
-	if ( ent->client->pers.inventory[ITEM_INDEX(FindItem("shells"))] > 1
-		&&  ent->client->pers.inventory[ITEM_INDEX(FindItem("super shotgun"))] )
-	{
-		ent->client->newweapon = FindItem ("super shotgun");
-		return;
-	}
-	if ( ent->client->pers.inventory[ITEM_INDEX(FindItem("shells"))]
-		&&  ent->client->pers.inventory[ITEM_INDEX(FindItem("shotgun"))] )
-	{
-		ent->client->newweapon = FindItem ("shotgun");
-		return;
-	}
-	ent->client->newweapon = FindItem ("blaster");
+	ent->client->newweapon = FindItem("Sword");
 }
 
 /*

@@ -445,7 +445,7 @@ C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\q_shared.c(1230,8): 
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\q_shared.c(1234,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\q_shared.c(1334,11): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   Generating Code...
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_hud.c(423): warning C4701: potentially uninitialized local variable 'cells' used
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\p_hud.c(419): warning C4701: potentially uninitialized local variable 'cells' used
      Creating library .\..\release\gamex86.lib and object .\..\release\gamex86.exp
   game.vcxproj -> C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\release\gamex86.dll
           1 file(s) copied.

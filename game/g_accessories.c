@@ -30,7 +30,6 @@ void Cmd_Ring_f(edict_t* ent)
         if (ent->client->rings & RING_VITALITY)
         {
             ent->max_health += 25;
-            ent->health += 25;
         }
         else
         {
@@ -39,14 +38,11 @@ void Cmd_Ring_f(edict_t* ent)
             if (ent->health > ent->max_health)
                 ent->health = ent->max_health;
         }
+    }
 
         ent->client->pers.max_health = ent->max_health;
     }
 
-    gi.cprintf(ent, PRINT_HIGH, "%s ring %s.\n",
-        name,
-        (ent->client->rings & ring) ? "equipped" : "unequipped");
-}
 
 void AccessoryThink(edict_t* ent)
 {

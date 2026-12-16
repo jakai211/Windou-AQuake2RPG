@@ -17,7 +17,6 @@ c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\g_chase.obj
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\g_armor.obj
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\g_ai.obj
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\g_affinities.obj
-c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\g_accessories.obj
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\m_medic.obj
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\m_insane.obj
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\m_infantry.obj
@@ -50,15 +49,7 @@ c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\m_soldier.ob
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\m_parasite.obj
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\m_mutant.obj
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\m_move.obj
-c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\release\gamex86.lib
-c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\release\gamex86.exp
-c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\gamex86.dll
-c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\g_affinities.c.obj.dt.obj
-c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\g_spells.c.obj.dt.obj
+c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\g_accessories.c.obj.dt.obj
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\game.tlog\cl.command.1.tlog
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\game.tlog\cl.read.1.tlog
 c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\game.tlog\cl.write.1.tlog
-c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\game.tlog\game.write.1u.tlog
-c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\game.tlog\link.command.1.tlog
-c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\game.tlog\link.read.1.tlog
-c:\users\jakai\source\repos\jakai211\windou-aquake2rpg\game\release\game.tlog\link.write.1.tlog
