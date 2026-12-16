@@ -231,7 +231,7 @@ typedef struct
 #define WEAP_RAILGUN			10
 #define WEAP_BFG				11
 
-// Fantasy elemental affinities
+// Fantasy Armor, Elemental affinities and rings
 #define AFFINITY_NONE       0
 #define AFFINITY_FIRE       1
 #define AFFINITY_ICE        2
@@ -241,6 +241,17 @@ typedef struct
 
 #define AFFINITY_DRAIN      2.0f
 #define MANA_REGEN          10.0f
+
+#define RING_VITALITY       1
+#define RING_PROTECTION     2
+#define RING_REGENERATION   4
+#define RING_SWIFTNESS      8
+#define RING_WISDOM         16
+
+#define ARMOR_HELMET      1
+#define ARMOR_CHESTPLATE  2
+#define ARMOR_LEGGINGS    4
+#define ARMOR_BOOTS       8
 
 typedef struct gitem_s
 {
@@ -766,11 +777,16 @@ void InitClientResp (gclient_t *client);
 void InitBodyQue (void);
 void ClientBeginServerFrame (edict_t *ent);
 
-// Fantasy spell functions
+// Fantasy ring spell and affinity functions
 void Cmd_Cast_f(edict_t* ent);
 void Cmd_Affinity_f(edict_t* ent);
 void AffinityHit(edict_t* attacker, edict_t* target);
 void AffinityThink(edict_t* ent);
+void Cmd_Ring_f(edict_t* ent);
+void AccessoryThink(edict_t* ent);
+void Cmd_Armor_f(edict_t* ent);
+float ArmorResistance(edict_t* ent);
+
 
 //
 // g_player.c
@@ -925,6 +941,9 @@ struct gclient_s
 	float		lightduration;
 	float		hasteduration;
 	int			affinity;
+	int			rings;
+	int			equippedarmor;
+	float		nextheal;
 
 	// sum up damage over an entire frame, so
 	// shotgun blasts give a single big kick

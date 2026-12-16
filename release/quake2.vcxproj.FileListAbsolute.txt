@@ -1,1 +1,2 @@
 C:\Users\jakai\Git\quake2-jakai\release\quake2.exe
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\release\quake2.exe

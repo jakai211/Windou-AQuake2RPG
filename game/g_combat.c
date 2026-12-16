@@ -393,6 +393,12 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 		damage = (int)(damage * 0.7f);
 	}
 
+	if (targ->client &&
+		(targ->client->rings & RING_PROTECTION))
+	{
+		damage = (int)(damage * 0.85f);
+	}
+
 
 	// friendly fire avoidance
 	// if enabled you can't hurt teammates (but you can hurt yourself)

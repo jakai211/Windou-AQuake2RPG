@@ -969,6 +969,10 @@ void ClientCommand (edict_t *ent)
 		Cmd_Cast_f(ent);
 	else if (Q_stricmp(cmd, "affinity") == 0)
 		Cmd_Affinity_f(ent);
+	else if (Q_stricmp(cmd, "ring") == 0)
+		Cmd_Ring_f(ent);
+	else if (Q_stricmp(cmd, "armor") == 0)
+		Cmd_Armor_f(ent);
 	else if (Q_stricmp (cmd, "give") == 0)
 		Cmd_Give_f (ent);
 	else if (Q_stricmp (cmd, "god") == 0)

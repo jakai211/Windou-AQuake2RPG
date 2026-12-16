@@ -1,1 +1,2 @@
 C:\Users\jakai\Git\quake2-jakai\game\release\gamex86.dll
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\release\gamex86.dll

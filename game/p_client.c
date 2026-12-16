@@ -1641,7 +1641,7 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 
 		pm.cmd = *ucmd;
 
-		// Fantasy haste spell
+		// Fantasy haste spell and Swiftness Ring
 		if (client->hasteduration > level.time)
 		{
 			if (client->affinity == AFFINITY_AIR)
@@ -1654,6 +1654,13 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 				pm.cmd.forwardmove *= 1.5f;
 				pm.cmd.sidemove *= 1.5f;
 			}
+		}
+		
+		
+		if (client->rings & RING_SWIFTNESS)
+		{
+			pm.cmd.forwardmove *= 1.25f;
+			pm.cmd.sidemove *= 1.25f;
 		}
 
 		pm.trace = PM_trace;	// adds default parms
@@ -1791,6 +1798,7 @@ void ClientBeginServerFrame (edict_t *ent)
 		return;
 
 	client = ent->client;
+	AccessoryThink(ent);
 
 	// Regenerate 5 mana per second
 	if (ent->health > 0 && client->mana < client->max_mana)
@@ -1813,7 +1821,8 @@ void ClientBeginServerFrame (edict_t *ent)
 			}
 			else
 			{
-				client->mana += MANA_REGEN * FRAMETIME;
+				client->mana += MANA_REGEN * FRAMETIME *
+					((client->rings & RING_WISDOM) ? 2.0f : 1.0f);
 
 				if (client->mana > client->max_mana)
 					client->mana = client->max_mana;
