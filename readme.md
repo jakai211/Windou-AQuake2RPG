@@ -1,95 +1,195 @@
-# Quake II — Fantasy Adventure Mod
+# Windou — A Quake II RPG
 
 ## Overview
 
-This modification transforms Quake II into a fantasy action-adventure game featuring magic, elemental affinities, medieval combat, equipment, and exploration.
+Windou is a fantasy adventure modification of Quake II that introduces medieval combat, magical abilities, elemental affinities, equipable armor, and passive accessories.
 
-The project uses the original Quake II source code and existing levels, with custom gameplay systems implemented in C.
+The modification transforms traditional Quake II gameplay into an action RPG experience focused on melee combat, exploration, spellcasting, and equipment customization.
 
 ## Installation
 
 1. Install the original Quake II.
 2. Create a folder named `fantasy` inside the Quake II installation directory.
-3. Copy the compiled `gamex86.dll` into the `fantasy` folder.
-4. Launch Quake II with the following launch options:
+3. Place the compiled `gamex86.dll` and accompanying configuration files inside the `fantasy` folder.
+4. Launch the original Quake II executable using the following arguments:
 
-   `+set game fantasy +map base1`
+```text
++set game fantasy +map base1
+```
 
 ## Building from Source
 
-1. Open the Quake II solution in Visual Studio.
-2. Select Release and Win32.
-3. Build the game project.
-4. Copy the generated `gamex86.dll` from `game/release/` into the fantasy mod folder.
+1. Clone the Windou repository.
+2. Open the Quake II solution in Visual Studio.
+3. Select the Release configuration and Win32 platform.
+4. Build the `game` project.
+5. Copy the generated `gamex86.dll` into the `fantasy` directory.
+
+## Medieval Weapons
+
+The player starts with all five medieval weapons in their inventory. Weapons can be switched at any time and do not require traditional ammunition.
+
+| Key | Weapon | Description |
+|---|---|---|
+| 1 | Sword | Fast melee weapon dealing 35 damage. |
+| 2 | Greatsword | Heavy melee weapon dealing 80 damage with increased range. |
+| 3 | Shield | Reduces frontal damage by 80% while blocking. |
+| 4 | Utility Wand | Casts the selected utility spell. |
+| 5 | Elemental Wand | Activates or deactivates the selected elemental affinity. |
+
+Blocking with the shield reduces movement speed by 50%.
 
 ## Mana System
 
-- Maximum mana: 100
-- Mana regeneration: 10 per second
-- Active affinity consumption: 2 per second
-- Mana regeneration is disabled while an affinity is active.
-- Affinities automatically deactivate when mana is depleted.
+Mana is the resource used to cast utility spells and maintain elemental affinities.
+
+| Attribute | Value |
+|---|---:|
+| Maximum Mana | 100 |
+| Mana Regeneration | 10 per second |
+| Active Affinity Drain | 2 per second |
+| Regeneration with Wisdom Ring | 20 per second |
+
+Mana regenerates when no elemental affinity is active. Active affinities automatically deactivate when mana is depleted.
 
 ## Utility Spells
 
-| Spell | Mana Cost | Description |
+Utility spells provide abilities that assist with combat, movement, and exploration.
+
+Equip the Utility Wand and use Q or E to select a spell. Press the attack button to cast it.
+
+| Spell | Mana Cost | Effect |
 |---|---:|---|
 | Heal | 20 | Restores 25 health. |
 | Light | 10 | Illuminates the surrounding area for 30 seconds. |
-| Leap | 15 | Performs an enhanced jump. |
-| Haste | 20 | Temporarily increases movement speed. |
-| Telekinesis | 15 | Activates compatible buttons from a distance. |
+| Leap | 15 | Launches the player upward. |
+| Haste | 20 | Increases movement speed for 10 seconds. |
+| Telekinesis | 15 | Activates distant buttons. |
 
 ## Elemental Affinities
 
-Only one elemental affinity can be active at a time. Affinities provide unique combat or exploration benefits while consuming mana.
+Elemental affinities provide offensive and defensive enhancements. Only one affinity can be active at a time.
 
-| Affinity | Description |
+Equip the Elemental Wand and use Q or E to select an affinity. Press the attack button to activate it. Activating the same affinity again disables it.
+
+| Affinity | Effect |
 |---|---|
 | Fire | Applies burning damage to enemies. |
-| Ice | Temporarily slows enemy movement. |
+| Ice | Slows enemy movement. |
 | Air | Reduces gravity and enhances Haste. |
-| Earth | Reduces incoming damage and prevents fall damage. |
+| Earth | Reduces incoming damage by 30% and prevents fall damage. |
 | Lightning | Chains additional damage to nearby enemies. |
 
-Activating an already active affinity deactivates it. Activating a different affinity replaces the current one.
+## Equipable Armor
+
+Armor pieces provide cumulative damage resistance. Each piece can be equipped or removed independently.
+
+| Armor Piece | Damage Resistance |
+|---|---:|
+| Helmet | 5% |
+| Chestplate | 15% |
+| Leggings | 10% |
+| Boots | 5% |
+| Full Set | 35% |
+
+## Passive Accessories
+
+Magical rings provide passive bonuses while equipped. Multiple rings can be equipped simultaneously.
+
+| Ring | Effect |
+|---|---|
+| Vitality | Increases maximum health by 25. |
+| Protection | Reduces incoming damage by 15%. |
+| Regeneration | Restores 2 health per second. |
+| Swiftness | Increases movement speed by 25%. |
+| Wisdom | Doubles mana regeneration. |
+
+## Controls
+
+### Movement and Combat
+
+| Key | Action |
+|---|---|
+| W | Move forward |
+| A | Move left |
+| S | Move backward |
+| D | Move right |
+| Mouse / Touchpad | Look around |
+| Space | Jump |
+| Ctrl | Crouch |
+| Left Mouse Button / F | Attack, block, or cast |
+| 1 | Equip Sword |
+| 2 | Equip Greatsword |
+| 3 | Equip Shield |
+| 4 | Equip Utility Wand |
+| 5 | Equip Elemental Wand |
+| Q | Previous spell or affinity |
+| E | Next spell or affinity |
+
+### Inventory and Interface
+
+| Key | Action |
+|---|---|
+| Tab | Open or close inventory |
+| Up Arrow | Previous inventory item |
+| Down Arrow | Next inventory item |
+| Enter | Equip or unequip selected item |
+| F1 | Open help screen |
+| ~ | Open developer console |
 
 ## Console Commands
 
-### General Commands
+All fantasy abilities and equipment can also be accessed manually through the developer console.
+
+### General
 
 | Command | Description |
 |---|---|
-| `fantasyhelp` | Displays the fantasy mod help screen. |
+| `fantasyhelp` | Display the Windou help screen. |
+
+### Weapons — Manual Usage
+
+- `use Sword`
+- `use Greatsword`
+- `use Shield`
+- `use Utility Wand`
+- `use Elemental Wand`
 
 ### Utility Spells — Manual Usage
 
-| Command | Description |
-|---|---|
-| `cast heal` | Cast Heal. |
-| `cast light` | Cast Light. |
-| `cast leap` | Cast Leap. |
-| `cast haste` | Cast Haste. |
-| `cast telekinesis` | Cast Telekinesis. |
+- `cast heal`
+- `cast light`
+- `cast leap`
+- `cast haste`
+- `cast telekinesis`
 
 ### Elemental Affinities — Manual Usage
 
-| Command | Description |
-|---|---|
-| `affinity fire` | Toggle Fire affinity. |
-| `affinity ice` | Toggle Ice affinity. |
-| `affinity air` | Toggle Air affinity. |
-| `affinity earth` | Toggle Earth affinity. |
-| `affinity lightning` | Toggle Lightning affinity. |
-| `affinity none` | Deactivate the current affinity. |
+- `affinity fire`
+- `affinity ice`
+- `affinity air`
+- `affinity earth`
+- `affinity lightning`
+- `affinity none`
 
-## Additional Gameplay Systems
+### Spell Selection — Manual Usage
 
-The following systems are currently in development:
+- `cyclespell next`
+- `cyclespell prev`
 
-- Medieval weapons
-- Utility and elemental wands
-- Equipable armor
-- Five passive accessories
-- Updated HUD
-- Adventure level progression
+### Armor — Manual Usage
+
+- `armor helmet`
+- `armor chestplate`
+- `armor leggings`
+- `armor boots`
+
+### Accessories — Manual Usage
+
+- `ring vitality`
+- `ring protection`
+- `ring regeneration`
+- `ring swiftness`
+- `ring wisdom`
+
+Armor and accessory commands toggle the corresponding equipment on or off.
