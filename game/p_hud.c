@@ -299,40 +299,36 @@ HelpComputer
 Draw help computer.
 ==================
 */
-void HelpComputer (edict_t *ent)
+void HelpComputer(edict_t* ent)
 {
-	char	string[1024];
-	char	*sk;
+	char string[1400];
 
-	if (skill->value == 0)
-		sk = "easy";
-	else if (skill->value == 1)
-		sk = "medium";
-	else if (skill->value == 2)
-		sk = "hard";
-	else
-		sk = "hard+";
+	Com_sprintf(string, sizeof(string),
+		"xv 0 yv 0 picn help "
+		"xv 48 yv 12 string2 \"WINDOU - PLAYER GUIDE\" "
 
-	// send the layout
-	Com_sprintf (string, sizeof(string),
-		"xv 32 yv 8 picn help "			// background
-		"xv 202 yv 12 string2 \"%s\" "		// skill
-		"xv 0 yv 24 cstring2 \"%s\" "		// level name
-		"xv 0 yv 54 cstring2 \"%s\" "		// help 1
-		"xv 0 yv 110 cstring2 \"%s\" "		// help 2
-		"xv 50 yv 164 string2 \" kills     goals    secrets\" "
-		"xv 50 yv 172 string2 \"%3i/%3i     %i/%i       %i/%i\" ", 
-		sk,
-		level.level_name,
-		game.helpmessage1,
-		game.helpmessage2,
-		level.killed_monsters, level.total_monsters, 
-		level.found_goals, level.total_goals,
-		level.found_secrets, level.total_secrets);
+		"xv 32 yv 32 string2 \"WEAPONS\" "
+		"xv 32 yv 44 string \"1 - Sword\" "
+		"xv 32 yv 56 string \"2 - Greatsword\" "
+		"xv 32 yv 68 string \"3 - Shield\" "
+		"xv 32 yv 80 string \"4 - Utility Wand\" "
+		"xv 32 yv 92 string \"5 - Elemental Wand\" "
 
-	gi.WriteByte (svc_layout);
-	gi.WriteString (string);
-	gi.unicast (ent, true);
+		"xv 32 yv 112 string2 \"CONTROLS\" "
+		"xv 32 yv 124 string \"WASD - Movement\" "
+		"xv 32 yv 136 string \"SPACE - Jump\" "
+		"xv 32 yv 148 string \"CTRL - Crouch\" "
+		"xv 32 yv 160 string \"F / MOUSE1 - Attack\" "
+		"xv 32 yv 172 string \"Q / E - Select Spell\" "
+		"xv 32 yv 184 string \"TAB - Inventory\" "
+		"xv 32 yv 196 string \"ARROWS - Select Item\" "
+		"xv 32 yv 208 string \"ENTER - Use Item\" "
+		"xv 32 yv 224 string2 \"F1 - Close Help\" "
+	);
+
+	gi.WriteByte(svc_layout);
+	gi.WriteString(string);
+	gi.unicast(ent, true);
 }
 
 

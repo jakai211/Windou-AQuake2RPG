@@ -2,12 +2,12 @@
 
 void CastSpell(edict_t* ent, const char* name)
 {
-    char* spell;
+    const char* spell;
 
     if (!ent->client || ent->health <= 0)
         return;
 
-    spell = gi.argv(1);
+    spell = name;
 
     // Heal spell
     if (Q_stricmp(spell, "heal") == 0)

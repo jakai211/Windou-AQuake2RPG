@@ -901,15 +901,7 @@ void Cmd_PlayerList_f(edict_t *ent)
 
 void Cmd_FantasyHelp_f(edict_t* ent)
 {
-	gi.centerprintf(ent,
-		"FANTASY ADVENTURE - HELP\n\n"
-		"UTILITY SPELLS\n"
-		"cast heal - Restore health\n"
-		"cast light - Illuminate darkness\n"
-		"cast leap - Jump higher\n"
-		"cast haste - Move faster\n"
-		"cast telekinesis - Activate switches\n\n"
-		"Spells consume regenerating mana.\n");
+	Cmd_Help_f(ent);
 }
 
 void Cmd_CycleSpell_f(edict_t* ent)

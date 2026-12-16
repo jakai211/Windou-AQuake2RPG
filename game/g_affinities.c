@@ -2,13 +2,13 @@
 
 void ToggleAffinity(edict_t *ent, const char *name)
 {
-    char* element;
+    const char* element;
     int selected;
 
     if (!ent->client || ent->health <= 0)
         return;
 
-    element = gi.argv(1);
+    element = name;
 
     if (Q_stricmp(element, "fire") == 0)
         selected = AFFINITY_FIRE;

@@ -1,7 +1,12 @@
 ﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(499,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
   g_accessories.c
   g_affinities.c
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_affinities.c(3,47): warning C4100: 'name': unreferenced formal parameter
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_affinities.c(13,26): warning C4090: 'function': different 'const' qualifiers
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_affinities.c(15,31): warning C4090: 'function': different 'const' qualifiers
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_affinities.c(17,31): warning C4090: 'function': different 'const' qualifiers
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_affinities.c(19,31): warning C4090: 'function': different 'const' qualifiers
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_affinities.c(21,31): warning C4090: 'function': different 'const' qualifiers
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_affinities.c(23,31): warning C4090: 'function': different 'const' qualifiers
   g_ai.c
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_ai.c(771,47): warning C4100: 'dist': unreferenced formal parameter
   g_armor.c
@@ -150,7 +155,11 @@ C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spawn.c(812,10): w
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spawn.c(819,3): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spawn.c(822,3): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   g_spells.c
-C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spells.c(3,42): warning C4100: 'name': unreferenced formal parameter
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spells.c(13,24): warning C4090: 'function': different 'const' qualifiers
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spells.c(42,29): warning C4090: 'function': different 'const' qualifiers
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spells.c(61,29): warning C4090: 'function': different 'const' qualifiers
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spells.c(83,29): warning C4090: 'function': different 'const' qualifiers
+C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_spells.c(101,29): warning C4090: 'function': different 'const' qualifiers
   g_svcmds.c
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_svcmds.c(244,14): warning C4459: declaration of 'game' hides global declaration
 C:\Users\jakai\source\repos\jakai211\Windou-AQuake2RPG\game\g_local.h(481,22): message : see declaration of 'game'
